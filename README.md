@@ -16,7 +16,7 @@ USB 현미경 피부 `skin`, 웹캠 얼굴 `web_skin`, USB 현미경 두피 `hai
 | 현재 폴더와 자료 위치 | [프로젝트 폴더 안내](docs/PROJECT_LAYOUT.md) |
 | 완료·남은 작업 | [로드맵](docs/ROADMAP.md) |
 | 모든 연구 문서·실제 사용 코드 | [문서 안내](docs/README.md), [문서 색인](docs/DOCUMENT_INDEX.md), [실행 대조표](notebooks/EXECUTION_INDEX.md) |
-| 발표자료·보고서 그림 | [발표자료실](presentation/README.md), [보고서 자료](presentation/report_assets/README.md) |
+| 발표자료·보고서 그림 | [기말 전달 자료](presentation/report_assets/final_report_handoff_20261129/README.md), [발표자료실](presentation/README.md), [보고서 자료](presentation/report_assets/README.md) |
 | 이번 용량 정리·복원 방법 | [정리 기록](docs/research/maintenance/PROJECT_STORAGE_CLEANUP_20261112.md) |
 
 ## 실제 촬영 환경 후보

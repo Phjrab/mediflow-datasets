@@ -12,7 +12,7 @@
 | 기존 공개 데이터 선정 모델 7개 | [모델 경로 안내](../results/SELECTED_MODEL_PATHS.md) |
 | 21회 학습 이력·학습곡선·평가 | [결과 폴더 안내](../results/README.md) |
 | 실제 조절값·분포 거리·성능 비교 | [수치 자료 폴더](../presentation/report_assets/adaptation_numeric_review_20261112/README.md) |
-| 발표자료·보고서 그림 | [발표자료실](../presentation/README.md) |
+| 발표자료·보고서 그림 | [기말 원고·발표 그림·Colab 원본 안내](../presentation/report_assets/final_report_handoff_20261129/README.md), [발표자료실](../presentation/README.md) |
 | 실제 실행한 코드·노트북 | [실행 대조표](../notebooks/EXECUTION_INDEX.md), [카메라 노트북](../notebooks/camera_adaptation/README.md) |
 | 연구 배경·현재 실행 순서 | [연구 배경](research/PROJECT_BACKGROUND.md), [로드맵](ROADMAP.md) |
 | 정리·삭제·복원 기록 | [최신 정리 기록](research/maintenance/PROJECT_STORAGE_CLEANUP_20261112.md) |

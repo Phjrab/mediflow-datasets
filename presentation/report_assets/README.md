@@ -6,6 +6,7 @@
 
 | 구분 | 폴더 | 용도 |
 | --- | --- | --- |
+| 기말 발표와 보고서 | [final_report_handoff_20261129](final_report_handoff_20261129/README.md) | 어댑테이션·VLM 요약 원고, 발표 그림 위치, Colab 원본 학습곡선과 촬영 예시 자료 안내 |
 | 조절값·장비 유사성·성능 수치 비교 | [adaptation_numeric_review_20261112](adaptation_numeric_review_20261112/README.md) | 완료 설정값·107개 분포 거리·특징 거리·81개 Source Test, 엑셀 7개 시트·비교 그림·원문 정밀도 |
 | 완료한 어댑테이션 최신 전체표 | [adaptation_completion_20261112](adaptation_completion_20261112/README.md) | 실제 완료 21회·17개 프로필, 최신 휴대폰 1~5차 포함·정확한 조절값·모델 기록 JSON/CSV |
 | 휴대폰 공동 유사성 검토 | [smartphone_joint_review_20261112](smartphone_joint_review_20261112) | 196개 후보·12개 전체 표본 재생의 검토 기록, 후속 추가 5차 완료·보호 기준 미통과 유지 |
@@ -18,7 +19,7 @@
 | 현재 4차 예시 | [stage4_strength_examples_20261111](stage4_strength_examples_20261111) | 이전 2차와 수정본의 시각적 차이 |
 | 학습 직전 코드 검사 | [revised_pretraining_check_20261111](revised_pretraining_check_20261111) | 로컬 배치 학습·복원·그래프/ZIP 구성 검사. 정식 4차 학습 결과가 아님 |
 
-실제 1·2·3차 학습곡선과 최종 Test 그래프는 각각 [1차](../../results/camera_adaptation_stage1_20261110/plots), [2차](../../results/camera_adaptation_stage2_20261110/plots), [3차](../../results/camera_adaptation_stage3_20261110), [최종 Test](../../results/camera_adaptation_final_test_20261110/plots)에 있다. 수치는 해당 `results` 폴더의 JSON/CSV를 기준으로 쓴다.
+기존 장비 1·2차는 [1차 기록 곡선](../../results/camera_adaptation_stage1_20261110/plots/stage1_learning_curves.png)과 [2차 기록 곡선](../../results/camera_adaptation_stage2_20261110/plots/stage2_learning_curves.png)이 있다. [3차는 Colab에서 저장한 PNG](../../results/camera_adaptation_stage3_20261110/stage3_learning_curves.png)를 보존했다. 평가 그림은 [최종 Test](../../results/camera_adaptation_final_test_20261110/plots)에 있다. 수치는 해당 `results` 폴더의 JSON/CSV를 기준으로 쓴다.
 
 완료한 [4차 학습곡선](../../results/camera_adaptation_stage4_before_refit_20261111/plots/learning_curves.png)과 [최신 기본~4차 Test 그래프](../../results/camera_adaptation_stage4_test_20261111/plots/test_comparison.png), [4차 혼동행렬](../../results/camera_adaptation_stage4_test_20261111/plots/stage4_confusion_matrices.png)도 실제 결과다. [프로젝트 정리](../../docs/PROJECT_SUMMARY_20261111.md)에서 분석·학습·평가를 구분해 확인한다.
 
