@@ -102,6 +102,12 @@ def prepare(config, profiles, sources, commit, local_parent="/content"):
         "paper_screen",
         "sam_screen",
         "final_candidate",
+        "web_skin_wsdan",
+        "web_skin_paper_suite",
+        "web_skin_pmg_b1_384",
+        "web_skin_pmg_final",
+        "web_skin_medsiglip_linear",
+        "hair_medsiglip_linear",
     ):
         raise ValueError("DOMAIN/MODE 설정을 확인하세요.")
     if c["train_variant"] not in ("original", "augmented"):
@@ -126,7 +132,13 @@ def prepare(config, profiles, sources, commit, local_parent="/content"):
         raise ValueError("supcon_repeat의 확인 seed는 [43, 44]여야 합니다.")
     if c["mode"] == "paper_screen" and c["seeds"] != [42]:
         raise ValueError("paper_screen의 선별 seed는 [42]여야 합니다.")
-    if c["mode"] in ("sam_screen", "final_candidate") and c["seeds"] != [42]:
+    if c["mode"] in (
+        "sam_screen",
+        "final_candidate",
+        "web_skin_pmg_final",
+        "web_skin_medsiglip_linear",
+        "hair_medsiglip_linear",
+    ) and c["seeds"] != [42]:
         raise ValueError(c["mode"] + "의 seed는 [42]여야 합니다.")
     project = Path(c["project_root"])
     if not project.is_dir():
@@ -217,9 +229,14 @@ def prepare(config, profiles, sources, commit, local_parent="/content"):
         "supcon_repeat",
         "paper_screen",
         "sam_screen",
+        "web_skin_wsdan",
+        "web_skin_paper_suite",
+        "web_skin_pmg_b1_384",
+        "web_skin_medsiglip_linear",
+        "hair_medsiglip_linear",
     ):
         settings["experiments"] = c.get("experiments", [])
-    if c["mode"] in ("sam_screen", "final_candidate"):
+    if c["mode"] in ("sam_screen", "final_candidate", "web_skin_pmg_final"):
         settings.update(
             parent_run_dir=c.get("parent_run_dir"),
             parent_model_sha256=c.get(
@@ -228,6 +245,29 @@ def prepare(config, profiles, sources, commit, local_parent="/content"):
         )
     if c["mode"] == "sam_screen":
         settings["sam_rho"] = c.get("sam_rho")
+    if c["mode"] in ("web_skin_wsdan", "web_skin_paper_suite"):
+        settings.update(
+            attention_maps=c.get("attention_maps"),
+            crop_threshold=c.get("crop_threshold"),
+            drop_threshold=c.get("drop_threshold"),
+        )
+    if c["mode"] in ("web_skin_paper_suite", "web_skin_pmg_b1_384"):
+        settings.update(
+            pmg_jigsaw_grids=c.get("pmg_jigsaw_grids"),
+        )
+    if c["mode"] == "web_skin_paper_suite":
+        settings.update(
+            mixstyle_alpha=c.get("mixstyle_alpha"),
+            mixstyle_probability=c.get("mixstyle_probability"),
+        )
+    if c["mode"] in ("web_skin_medsiglip_linear", "hair_medsiglip_linear"):
+        settings.update(
+            model_id=c.get("model_id"),
+            embedding_shard_size=c.get("embedding_shard_size"),
+            linear_batch_size=c.get("linear_batch_size"),
+            linear_learning_rate=c.get("linear_learning_rate"),
+            linear_weight_decay=c.get("linear_weight_decay"),
+        )
     sig = signature(settings)
     if c["resume_dir"]:
         output = Path(c["resume_dir"])
@@ -249,7 +289,28 @@ def prepare(config, profiles, sources, commit, local_parent="/content"):
                 "code_state": "embedded sources include uncommitted changes; exact sources saved",
                 "source_zip": str(source),
                 "audit_source": c["audit_dir"] or "expected_data_sha256_only",
-                "baseline": "ImageNet pretrained EfficientNet; historical metrics not reused",
+                "baseline": (
+                    (
+                        "Fixed PMG B0/256 Validation candidate reused; model not retrained"
+                        if c["mode"]
+                        in ("web_skin_pmg_final", "web_skin_medsiglip_linear")
+                        else (
+                            "Fixed Hair B1/384 Validation candidate reused; model not retrained"
+                            if c["mode"] == "hair_medsiglip_linear"
+                            else "Saved B0/256/CE Validation metrics reused; baseline not retrained"
+                        )
+                    )
+                    if c["mode"]
+                    in (
+                        "web_skin_wsdan",
+                        "web_skin_paper_suite",
+                        "web_skin_pmg_b1_384",
+                        "web_skin_pmg_final",
+                        "web_skin_medsiglip_linear",
+                        "hair_medsiglip_linear",
+                    )
+                    else "ImageNet pretrained EfficientNet; historical metrics not reused"
+                ),
                 "gpu": [str(d) for d in tf.config.list_physical_devices("GPU")],
             },
         )

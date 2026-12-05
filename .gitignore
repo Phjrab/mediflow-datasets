@@ -3,4 +3,24 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+.tmp/
 *.egg-info/
+/camera_capture/
+
+# Runtime archives and private capture inputs stay in local/Drive storage.
+*.zip
+*.npz
+*_Key_*.txt
+*.log
+
+# These comparison sheets include identifiable pilot participants.
+/presentation/report_assets/camera_profile_revision_20261110/revised_examples.png
+/presentation/report_assets/camera_similarity_check_20261110/actual_comparison.png
+/presentation/report_assets/stage4_strength_examples_20261111/stage2_vs_stage4_examples.png
+/presentation/report_assets/camera_refit_20261111/actual_refit_examples.png
+/presentation/report_assets/camera_refit_20261111/train_review_*.png
+/presentation/report_assets/final_report_handoff_20261129/촬영_예시_로컬/
+/presentation/report_assets/final_report_handoff_20261129/보고서/*.docx
+
+# Convenience copies of graphs already versioned under results/.
+/presentation/report_assets/final_report_handoff_20261129/Colab_학습곡선_원본/
